@@ -5,11 +5,42 @@ Les Jackson's personal site: projects, talks, YouTube and a blog. Built with
 
 ## Run it locally
 
+First time only (or after pulling changes to `package.json`):
+
 ```bash
 npm install
-npm run dev        # http://localhost:4321 (drafts are visible here)
-npm run build      # production build into dist/
-npm run preview    # serve dist/ locally
+```
+
+### Start and stop the dev server
+
+The dev server shows the site at **http://localhost:4321** and reloads the page whenever
+you save a file. Draft posts are visible here but not on the live site.
+
+**In your terminal (simplest):**
+
+```bash
+npm run dev        # start; leave it running while you work
+                   # stop: press q then Enter, or Ctrl+C
+```
+
+**In the background (keeps your terminal free):**
+
+```bash
+npx astro dev --background   # start
+npx astro dev status         # is it running, and on which port?
+npx astro dev logs           # see its output and errors
+npx astro dev stop           # stop
+```
+
+If port 4321 is already in use (e.g. a background server you forgot about), Astro picks
+the next free port and prints it. Run `npx astro dev status` to find it, or
+`npx astro dev stop` to stop it.
+
+### Build and preview the production site
+
+```bash
+npm run build      # production build into dist/ (this is what gets deployed)
+npm run preview    # serve dist/ at http://localhost:4321; Ctrl+C to stop
 ```
 
 ## Where things live
