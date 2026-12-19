@@ -1,0 +1,28 @@
+# Shown on the home page and /projects, lowest order first.
+- id: the-api-book
+  name: the-api-book/
+  label: apibook.net
+  url: https://apibook.net
+  description: A free online book on designing, building and shipping APIs.
+  order: 1
+
+- id: courses
+  name: courses/
+  label: lesjackson.net
+  url: https://lesjackson.net
+  description: Project-based developer courses, from first commit to production.
+  order: 2
+
+- id: youtube
+  name: youtube/
+  label: youtube.com/binarythistle
+  url: https://www.youtube.com/binarythistle
+  description: Tutorials on APIs, .NET, microservices and more.
+  order: 3
+
+- id: github
+  name: github/
+  label: github.com/binarythistle
+  url: https://github.com/binarythistle
+  description: Source code for the videos, courses and side projects.
+  order: 4

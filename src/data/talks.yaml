@@ -1,0 +1,25 @@
+# Each talk needs a unique id. slides and video are optional links.
+# NOTE: these three are made-up placeholders. Replace them with your real talks.
+- id: contract-first-apis-amsterdam-2026
+  title: Contract-first APIs without the ceremony
+  event: Canalside Dev Summit
+  city: Amsterdam
+  date: 2026-10-08
+  description: Designing an API from its OpenAPI contract first, and keeping code and docs in sync.
+  slides: https://example.com/slides
+  video: https://www.youtube.com/binarythistle
+
+- id: event-driven-berlin-2026
+  title: Event-driven microservices, explained with a pizza shop
+  event: Spree Backend Days
+  city: Berlin
+  date: 2026-06-17
+  description: Message brokers, async messaging and eventual consistency, one pizza order at a time.
+  slides: https://example.com/slides
+
+- id: securing-apis-paris-2026
+  title: "Securing your API: tokens, scopes and sanity"
+  event: Rive Gauche Tech Conf
+  city: Paris
+  date: 2026-03-12
+  description: A practical tour of JWT bearer auth, scopes and the mistakes everyone makes once.

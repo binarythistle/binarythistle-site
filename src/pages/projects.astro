@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
+import { getProjects } from '../lib/content';
+
+const projects = await getProjects();
+---
+
+<Base title="Projects" description="Books, courses and code by Les Jackson.">
+	<section>
+		<h1 class="prompt">ls -l projects/</h1>
+		<ProjectGrid projects={projects} />
+	</section>
+</Base>
+
+<style>
+	h1.prompt {
+		font-size: inherit;
+		font-weight: inherit;
+	}
+</style>

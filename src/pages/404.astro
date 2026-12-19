@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Not found" narrow>
+	<section>
+		<p class="prompt">cd ./that-page</p>
+		<h1>bash: cd: No such file or directory</h1>
+		<p class="muted">That page doesn't exist (or moved). Try <a href="/">~/</a> or <a href="/blog">./blog</a>.</p>
+	</section>
+</Base>
+
+<style>
+	h1 {
+		margin: 0;
+		font-size: 24px;
+		color: var(--red);
+	}
+	a {
+		color: var(--accent);
+	}
+</style>

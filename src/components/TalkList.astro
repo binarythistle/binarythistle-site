@@ -1,0 +1,69 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+	talks: CollectionEntry<'talks'>[];
+	showDescription?: boolean;
+}
+
+const { talks, showDescription = false } = Astro.props;
+const month = (d: Date) => d.toISOString().slice(0, 7);
+---
+
+<ol class="talks">
+	{
+		talks.map(({ data }) => (
+			<li>
+				<div class="meta">
+					[<time datetime={data.date.toISOString()}>{month(data.date)}</time>]{' '}
+					{data.city.toUpperCase()} · {data.event}
+				</div>
+				<div class="title">{data.title}</div>
+				{showDescription && data.description && <p class="desc">{data.description}</p>}
+				{(data.slides || data.video) && (
+					<div class="links">
+						{data.slides && <a href={data.slides}>[slides]</a>}{' '}
+						{data.video && <a href={data.video}>[video]</a>}
+					</div>
+				)}
+			</li>
+		))
+	}
+</ol>
+
+<style>
+	.talks {
+		list-style: none;
+		margin: 0;
+		padding: 0 0 0 24px;
+		border-left: 1px solid var(--border);
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+	}
+	.meta {
+		color: var(--muted);
+		font-size: 13px;
+	}
+	.title {
+		font-size: 17px;
+		font-weight: 700;
+		color: var(--text-strong);
+		margin-top: 4px;
+	}
+	.desc {
+		margin: 6px 0 0;
+		color: var(--soft);
+		font-family: var(--sans);
+		font-size: 15px;
+	}
+	.links {
+		margin-top: 4px;
+		font-size: 14px;
+	}
+	.links a {
+		color: var(--accent);
+		display: inline-block;
+		padding: 6px 0;
+	}
+</style>

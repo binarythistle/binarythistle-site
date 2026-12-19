@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="160" viewBox="0 0 760 160" role="img" aria-label="Client sends HTTP to PlatformApi, which uses EF Core to talk to platforms.db">
+  <rect width="760" height="160" fill="#151a21"/>
+  <g font-family="JetBrains Mono, monospace" font-size="15" fill="#f2f5f8" text-anchor="middle">
+    <rect x="30" y="55" width="130" height="50" rx="6" fill="none" stroke="#3a4654"/>
+    <text x="95" y="85">client</text>
+    <rect x="300" y="55" width="160" height="50" rx="6" fill="none" stroke="#c9a7f5" stroke-width="2"/>
+    <text x="380" y="85">PlatformApi</text>
+    <rect x="600" y="55" width="130" height="50" rx="6" fill="none" stroke="#3a4654"/>
+    <text x="665" y="85">platforms.db</text>
+  </g>
+  <g stroke="#9ba6b2" stroke-width="1.5" fill="none">
+    <path d="M165 80h128M285 74l8 6-8 6"/>
+    <path d="M465 80h128M585 74l8 6-8 6"/>
+  </g>
+  <g font-family="JetBrains Mono, monospace" font-size="12" fill="#9ba6b2" text-anchor="middle">
+    <text x="229" y="70">HTTP</text>
+    <text x="529" y="70">EF Core</text>
+  </g>
+</svg>

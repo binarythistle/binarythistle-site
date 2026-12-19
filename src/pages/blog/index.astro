@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../lib/content';
+
+const posts = await getPosts();
+---
+
+<Base title="Blog" description="Posts on APIs, .NET and building software." narrow>
+	<section>
+		<h1 class="prompt">ls -t blog/</h1>
+		<PostList posts={posts} />
+		<p class="muted rss">Subscribe: <a href="/rss.xml">/rss.xml</a></p>
+	</section>
+</Base>
+
+<style>
+	h1.prompt {
+		font-size: inherit;
+		font-weight: inherit;
+	}
+	.rss {
+		margin-top: 24px;
+		font-size: 13px;
+	}
+</style>

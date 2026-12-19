@@ -1,0 +1,180 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
+import TalkList from '../components/TalkList.astro';
+import avatar from '../assets/avatar.png';
+import { getLatestVideos, getPosts, getProjects, getTalks } from '../lib/content';
+import { LINKS, SITE } from '../site';
+
+const posts = (await getPosts()).slice(0, 3);
+const talks = (await getTalks()).slice(0, 3);
+const projects = await getProjects();
+const videos = await getLatestVideos();
+---
+
+<Base>
+	<section class="hero">
+		<Image src={avatar} alt={SITE.name} width={140} height={140} densities={[1, 2]} class="avatar" loading="eager" />
+		<div>
+			<p class="prompt">whoami</p>
+			<h1>{SITE.name}<span class="accent cursor">_</span></h1>
+			<p class="tagline">{SITE.tagline} · aka <span class="accent">@{SITE.handle}</span></p>
+			<p class="bio">// {SITE.bio}</p>
+		</div>
+	</section>
+
+	<section aria-labelledby="links-h">
+		<h2 id="links-h" class="prompt">cat links.json</h2>
+		<div class="json">
+			<div class="muted">{'{'}</div>
+			{
+				LINKS.map((link, i) => (
+					<div class="row">
+						<span class="key">"{link.key}"</span>:{' '}
+						<a href={link.href}>"{link.label}"</a>
+						{i < LINKS.length - 1 ? ',' : ''}
+					</div>
+				))
+			}
+			<div class="muted">{'}'}</div>
+		</div>
+	</section>
+
+	<section aria-labelledby="projects-h">
+		<h2 id="projects-h" class="prompt">ls -l projects/</h2>
+		<ProjectGrid projects={projects} />
+	</section>
+
+	{
+		videos.length > 0 && (
+			<section aria-labelledby="videos-h">
+				<h2 id="videos-h" class="prompt">
+					curl youtube.com/@{SITE.handle} | head -{videos.length}
+				</h2>
+				<ul class="videos">
+					{videos.map((v) => (
+						<li>
+							<a href={v.url}>
+								<time datetime={v.published.toISOString()}>
+									{v.published.toISOString().slice(0, 10)}
+								</time>
+								<span>{v.title}</span>
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
+		)
+	}
+
+	<section aria-labelledby="talks-h">
+		<h2 id="talks-h" class="prompt">cat talks.log | head -3</h2>
+		<TalkList talks={talks} />
+		<a class="more" href="/talks">→ all talks</a>
+	</section>
+
+	<section aria-labelledby="blog-h">
+		<h2 id="blog-h" class="prompt">ls -t blog/ | head -3</h2>
+		<PostList posts={posts} />
+		<a class="more" href="/blog">→ all posts</a>
+	</section>
+</Base>
+
+<style>
+	h2.prompt {
+		font-size: inherit;
+		font-weight: inherit;
+	}
+	.hero {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 32px;
+		align-items: flex-start;
+	}
+	.hero > div {
+		flex: 1 1 420px;
+		min-width: 0;
+	}
+	.avatar {
+		width: 140px;
+		height: 140px;
+		object-fit: cover;
+		border: 2px solid var(--accent);
+		border-radius: 4px;
+	}
+	h1 {
+		margin: 8px 0 0;
+		font-size: clamp(32px, 6vw, 44px);
+		line-height: 1.15;
+		font-weight: 800;
+		letter-spacing: -0.02em;
+		color: var(--text-strong);
+	}
+	.cursor {
+		animation: blink 1.1s steps(1) infinite;
+	}
+	@keyframes blink {
+		50% {
+			opacity: 0;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.cursor {
+			animation: none;
+		}
+	}
+	.tagline {
+		margin: 12px 0 0;
+		color: var(--soft);
+		font-size: 16px;
+	}
+	.bio {
+		margin: 16px 0 0;
+		color: var(--muted);
+	}
+	.json {
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: 8px;
+		padding: 20px 24px;
+		overflow-x: auto;
+	}
+	.json .row {
+		padding-left: 24px;
+		white-space: nowrap;
+	}
+	.json .key {
+		color: var(--blue);
+	}
+	.json a {
+		color: #a5d6a7;
+		display: inline-block;
+		padding: 4px 0;
+	}
+	.videos {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.videos a {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 20px;
+		padding: 14px 0;
+		border-bottom: 1px dashed var(--border);
+		text-decoration: none;
+	}
+	.videos time {
+		width: 110px;
+		color: var(--muted);
+	}
+	.more {
+		display: inline-block;
+		margin-top: 12px;
+		padding: 8px 0;
+		color: var(--accent);
+		text-decoration: none;
+	}
+</style>

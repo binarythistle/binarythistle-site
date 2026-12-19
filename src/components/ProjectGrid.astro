@@ -1,0 +1,43 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+	projects: CollectionEntry<'projects'>[];
+}
+
+const { projects } = Astro.props;
+---
+
+<div class="grid">
+	{
+		projects.map(({ data }) => (
+			<a class="card" href={data.url}>
+				<div class="name">{data.name}</div>
+				<p>{data.description}</p>
+				<div class="label">→ {data.label}</div>
+			</a>
+		))
+	}
+</div>
+
+<style>
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+		gap: 16px;
+	}
+	.name {
+		color: var(--accent);
+		font-weight: 700;
+		font-size: 18px;
+	}
+	p {
+		margin: 8px 0 0;
+		color: var(--soft);
+	}
+	.label {
+		margin-top: 16px;
+		color: var(--muted);
+		font-size: 13px;
+	}
+</style>

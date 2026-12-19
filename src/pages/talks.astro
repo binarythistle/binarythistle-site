@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import TalkList from '../components/TalkList.astro';
+import { getTalks } from '../lib/content';
+
+const talks = await getTalks();
+---
+
+<Base title="Talks" description="Conference talks by Les Jackson, with slides and recordings." narrow>
+	<section>
+		<h1 class="prompt">cat talks.log</h1>
+		<TalkList talks={talks} showDescription />
+	</section>
+</Base>
+
+<style>
+	h1.prompt {
+		font-size: inherit;
+		font-weight: inherit;
+	}
+</style>
