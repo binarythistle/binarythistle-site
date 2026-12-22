@@ -1,0 +1,7 @@
+# Manually curated videos from other channels (e.g. work, collaborations).
+# These are merged with your own channel's auto-fetched videos, sorted by date.
+# Fields: id (unique slug), title, url, date (YYYY-MM-DD)
+- id: temporal-ai-hybrid-workflows-2026
+  title: "Temporal & AI Series: Hybrid Workflows"
+  url: https://www.youtube.com/watch?v=i5wNymYcm5A
+  date: 2026-12-14

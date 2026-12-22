@@ -1,0 +1,8 @@
+# Guest appearances on other channels, podcasts, interviews, etc.
+# Add entries here to show the appearances section on the home page.
+# Fields: id (unique slug), title, url, show, date (YYYY-MM-DD), description (optional)
+- id: langchain4j-temporal-java-2026
+  title: "LangChain4j Meets Temporal: Building Reliable AI in Java"
+  url: https://www.youtube.com/watch?v=saM_XnON5cA
+  show: "Johannes Rabauer (@johannesrabauer)"
+  date: 2026-09-22

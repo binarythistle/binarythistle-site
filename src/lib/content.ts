@@ -24,12 +24,7 @@ export interface Video {
 	published: Date;
 }
 
-/**
- * Latest uploads from the channel's public RSS feed, fetched once at build time.
- * Returns [] if no channel id is set or the feed can't be reached, so a
- * YouTube hiccup never breaks a deploy.
- */
-export async function getLatestVideos(limit = 4): Promise<Video[]> {
+async function fetchRssVideos(limit: number): Promise<Video[]> {
 	if (!SITE.youtubeChannelId) return [];
 	try {
 		const res = await fetch(
@@ -47,6 +42,34 @@ export async function getLatestVideos(limit = 4): Promise<Video[]> {
 	} catch {
 		return [];
 	}
+}
+
+/**
+ * Merged list of latest videos: auto-fetched from your channel's RSS feed plus
+ * any manually curated entries in src/data/videos.yaml. Sorted by date, deduped by URL.
+ */
+export async function getLatestVideos(limit = 4): Promise<Video[]> {
+	const [rss, curated] = await Promise.all([fetchRssVideos(limit), getCollection('videos')]);
+	const curatedVideos: Video[] = curated.map((e) => ({
+		title: e.data.title,
+		url: e.data.url,
+		published: e.data.date,
+	}));
+	const seen = new Set<string>();
+	const merged: Video[] = [];
+	for (const v of [...rss, ...curatedVideos]) {
+		if (!seen.has(v.url)) {
+			seen.add(v.url);
+			merged.push(v);
+		}
+	}
+	return merged.sort((a, b) => b.published.valueOf() - a.published.valueOf()).slice(0, limit);
+}
+
+/** Guest appearances on other channels, newest first. */
+export async function getAppearances() {
+	const entries = await getCollection('appearances');
+	return entries.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
 function decode(s: string) {

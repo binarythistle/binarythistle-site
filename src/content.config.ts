@@ -41,4 +41,26 @@ const projects = defineCollection({
 	}),
 });
 
-export const collections = { blog, talks, projects };
+// Manually curated videos from channels other than your own.
+const videos = defineCollection({
+	loader: file('src/data/videos.yaml'),
+	schema: z.object({
+		title: z.string(),
+		url: z.url(),
+		date: z.coerce.date(),
+	}),
+});
+
+// Guest appearances on other channels, podcasts, etc.
+const appearances = defineCollection({
+	loader: file('src/data/appearances.yaml'),
+	schema: z.object({
+		title: z.string(),
+		url: z.url(),
+		show: z.string(),
+		date: z.coerce.date(),
+		description: z.string().optional(),
+	}),
+});
+
+export const collections = { blog, talks, projects, videos, appearances };
