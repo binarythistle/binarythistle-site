@@ -6,7 +6,7 @@ export const SITE = {
 	description:
 		'Developer, author and educator. YouTube tutorials, The API Book, courses and talks.',
 	tagline: 'developer · author · educator',
-	bio: 'I make YouTube tutorials, write The API Book and run courses for developers.',
+	bio: 'I make YouTube tutorials, write The API Book .NET and run courses for developers.',
 	// Drop your CV into public/cv.pdf, then set this to '/cv.pdf' to show the link.
 	cv: '' as string,
 	// Set YOUTUBE_CHANNEL_ID (the "UC…" id) as an environment variable to list
